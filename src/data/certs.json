@@ -1,5 +1,18 @@
 [
  {
+  "name": "Red Team Analyst (CRTA)",
+  "issuer": "CyberWarfare Labs",
+  "date": "Eki 2026 — Eki 2036",
+  "id": "6ac102185993d8c9281b032c",
+  "url": "https://labs.cyberwarfare.live/credential/achievement/6ac102185993d8c9281b032c",
+  "skills": [
+   "Red Team metodolojisi",
+   "MITRE ATT&CK Red Team TTP’leri",
+   "Hedef zincirindeki en zayıf halkayı bulma ve kullanma"
+  ],
+  "img": ""
+ },
+ {
   "name": "Offensive Pentesting",
   "issuer": "TryHackMe",
   "date": "Ağu 2026 — Ağu 2036",
