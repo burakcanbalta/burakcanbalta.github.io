@@ -28,7 +28,7 @@ const img = image && new URL(image, Astro.site).href;
 <div class="prog" id="prog"></div>
 <div class="wrap">
 <aside>
-  <a class="brand" href="/"><span class="av">B</span><span class="name">burakcanbalta</span></a>
+  <a class="brand" href="/"><img class="av" src="/logo.svg" alt="" width="44" height="44" /><span class="name">burakcanbalta</span></a>
   <nav class="mn">{nav.map(([h, l]) => <a href={h} class={on(h) ? 'on' : ''}>{l}</a>)}</nav>
   <slot name="side" />
   <button class="tg" id="tg" type="button">Temayı değiştir</button>
