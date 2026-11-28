@@ -2,7 +2,16 @@
 import Base from '../layouts/Base.astro';
 import certs from '../data/certs.json';
 ---
-<Base title="Sertifikalar — burakcanbalta" desc="Sertifikalarım">
+<Base title="Sertifikalar — burakcanbalta" desc="Aldığım sertifikalar ve doğrulama bağlantıları.">
   <h1>Sertifikalar</h1>
-  <div class="grid">{certs.map(c => <div class="card cert">{c.img && <img src={c.img} alt={c.name} loading="lazy" />}<h3>{c.name}</h3><p>{c.issuer}<br />{c.date}</p></div>)}</div>
+  <div class="grid cg">{certs.map(c => (
+    <div class="card cert">
+      {c.img && <img src={c.img} alt={c.name} loading="lazy" />}
+      <h3>{c.name}</h3>
+      <p>{c.issuer}<br />{c.date}</p>
+      {c.skills && <div class="sk">{c.skills.map(s => <span class="tag">{s}</span>)}</div>}
+      {c.id && <small class="cid">Kimlik: {c.id}</small>}
+      {c.url && <a class="btn o" href={c.url} target="_blank" rel="noopener noreferrer">Doğrula ↗</a>}
+    </div>
+  ))}</div>
 </Base>
