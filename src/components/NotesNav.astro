@@ -1,0 +1,10 @@
+---
+import {getCollection} from 'astro:content';
+import {build, html} from '../lib/tree';
+const {folder = '', id = ''} = Astro.props;
+const n = await getCollection('notlar');
+const tree = build(n.map(e => ({segs: [e.data.folder, ...(e.data.sub ? e.data.sub.split(' / ') : [])], id: e.id, title: e.data.title, href: `/notlar/${e.data.sid}/`})), p => p.split('/').pop()!);
+const cur = n.find(e => e.id === id);
+const cat = cur ? [cur.data.folder, ...(cur.data.sub ? cur.data.sub.split(' / ') : [])].join('/') : folder;
+---
+<nav class="tree" aria-label="Notlar" set:html={html(tree, id, cat, '')} />

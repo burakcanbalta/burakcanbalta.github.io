@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+const {title, desc = '', image, type = 'website'} = Astro.props;
+const p = Astro.url.pathname;
+const nav = [['/makaleler/', 'Makaleler'], ['/notlar/', 'Notlar'], ['/sertifikalar/', 'Sertifikalar'], ['/hakkimda/', 'Hakkımda']];
+const on = h => h === '/makaleler/' ? /^\/(makaleler|kategori|makale|yazilar)(\/|$)/.test(p) : p.startsWith(h);
+const url = new URL(p, Astro.site).href;
+const img = image && new URL(image, Astro.site).href;
+---
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>{title}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={url}>
+<link rel="icon" href="/favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="burakcanbalta" href="/rss.xml">
+<meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:type" content={type}><meta property="og:url" content={url}>
+{img && <meta property="og:image" content={img}>}<meta name="twitter:card" content={img ? 'summary_large_image' : 'summary'}>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script is:inline>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="wrap">
+<aside>
+  <a class="brand" href="/"><span class="av">B</span><span class="name">burakcanbalta</span></a>
+  <nav class="mn">{nav.map(([h, l]) => <a href={h} class={on(h) ? 'on' : ''}>{l}</a>)}</nav>
+  <slot name="side" />
+  <button class="tg" id="tg" type="button">Temayı değiştir</button>
+</aside>
+<main>
+  <div class="top"><div id="search"></div></div>
+  <slot />
+  <footer class="ft">© {new Date().getFullYear()} burakcanbalta · <a href="/rss.xml">RSS</a> · <a href="https://github.com/burakcanbalta" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+</main>
+</div>
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+addEventListener('DOMContentLoaded',function(){if(window.PagefindUI)new PagefindUI({element:'#search',showImages:false,translations:{placeholder:'Makale veya not ara…',clear_search:'Temizle',load_more:'Daha fazla',zero_results:'[SEARCH_TERM] için sonuç yok',many_results:'[COUNT] sonuç',one_result:'1 sonuç',searching:'Aranıyor…'}})});
+addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){var i=document.querySelector('#search input');if(i){e.preventDefault();i.focus()}}});
+</script>
+<script>
+const $ = (s: string) => document.querySelector(s) as HTMLElement | null;
+$('#tg')!.onclick = () => { const d = document.documentElement, n = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = n; try { localStorage.setItem('theme', n); } catch {} };
+document.querySelectorAll('.md pre').forEach(p => {
+  const b = document.createElement('button'); b.className = 'cp'; b.type = 'button'; b.textContent = 'Kopyala';
+  b.onclick = () => navigator.clipboard.writeText((p.querySelector('code') ?? p).textContent ?? '').then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1200); });
+  p.prepend(b);
+});
+const m = $('.md'), pr = $('#prog')!;
+if (m) {
+  const hs = [...m.querySelectorAll('h2,h3')], ls = [...document.querySelectorAll('.side-toc a')];
+  const f = () => {
+    const r = m.getBoundingClientRect();
+    pr.style.width = Math.max(0, Math.min(100, (-r.top + 80) / Math.max(1, r.height - innerHeight * .5) * 100)) + '%';
+    let c = ''; hs.forEach(h => { if (h.getBoundingClientRect().top < 120) c = h.id; });
+    ls.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + c));
+  };
+  addEventListener('scroll', f, {passive: true}); f();
+}
+</script>
+</body>
+</html>

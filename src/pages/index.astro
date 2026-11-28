@@ -1,0 +1,20 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import {build, count, catTitle, catDesc, catOrder} from '../lib/tree';
+const a = await getCollection('makaleler'), n = await getCollection('notlar');
+const tree = build(a.map(e => ({segs: e.id.split('/').slice(0, -1), id: e.id, title: e.data.title, href: ''})), catTitle, catOrder);
+const latest = [...a].sort((x, y) => +y.data.date - +x.data.date || x.data.title.localeCompare(y.data.title, 'tr')).slice(0, 6);
+---
+<Base title="burakcanbalta" desc="Red team, Active Directory ve web güvenliği üzerine makaleler, writeup’lar ve pentest notları.">
+  <section class="hero">
+    <h1>Makaleler, writeup’lar ve pentest notları</h1>
+    <div class="stats"><span><b>{a.length}</b> makale</span><span><b>{n.length}</b> not</span><span><b>{tree.kids.length}</b> ana kategori</span></div>
+    <div class="row"><a class="btn" href="/makaleler/">Kategorilere göz at</a><a class="btn o" href="/notlar/">Notlar</a><a class="btn o" href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV’m</a></div>
+  </section>
+  <h2>Kategoriler</h2>
+  <div class="grid">{tree.kids.map(k => <a class="card" href={`/kategori/${k.path}/`}><h3>{k.name}</h3><p>{catDesc(k.path)}</p><small>{count(k)} yazı{k.kids.length > 0 && ` · ${k.kids.length} alt kategori`}</small></a>)}</div>
+  <h2>Son yazılar</h2>
+  <div class="feed">{latest.map(e => <PostCard e={e} />)}<p><a class="btn o" href="/yazilar/">Tüm yazılar →</a></p></div>
+</Base>

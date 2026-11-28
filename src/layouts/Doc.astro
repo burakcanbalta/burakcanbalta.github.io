@@ -1,0 +1,18 @@
+---
+const {title, date, updated, read, tags = [], headings = []} = Astro.props;
+const fd = d => d ? d.toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+const toc = headings.filter(h => h.depth > 1 && h.depth < 4), has = toc.length > 2;
+const links = toc.map(h => ({h: '#' + h.slug, t: h.text, c: h.depth === 3 ? 'l3' : ''}));
+---
+<div class:list={['art', has && 'has-toc']}>
+  <div>
+    <slot name="crumb" />
+    <div class="meta">{fd(date)}{updated && updated > date ? ` · güncelleme ${fd(updated)}` : ''}{read && ` · ${read}`}</div>
+    <h1 class="dt" data-pagefind-meta="title">{title}</h1>
+    <div>{tags.map(t => <span class="tag">{t}</span>)}</div>
+    {has && <details class="toc"><summary>İçindekiler</summary>{links.map(l => <a class={l.c} href={l.h}>{l.t}</a>)}</details>}
+    <article class="md" data-pagefind-body><slot /></article>
+    <slot name="after" />
+  </div>
+  {has && <nav class="side-toc" aria-label="İçindekiler">{links.map(l => <a class={l.c} href={l.h}>{l.t}</a>)}</nav>}
+</div>

@@ -1,0 +1,16 @@
+---
+import {catTitle} from '../lib/tree';
+const {e} = Astro.props, d = e.data;
+const dir = e.id.split('/').slice(0, -1).join('/');
+const fd = x => x.toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', year: 'numeric'});
+---
+<a class="post" href={`/makale/${e.id}/`}>
+  <div class="pt">
+    <div>
+      <div class="meta">{fd(d.date)}{d.read && ` · ${d.read}`}{dir && ` · ${catTitle(dir)}`}</div>
+      <h2>{d.title}</h2><p>{d.excerpt}</p>
+      {d.tags.slice(0, 5).map(t => <span class="tag">{t}</span>)}
+    </div>
+    {d.cover && <img src={d.cover} alt="" loading="lazy" />}
+  </div>
+</a>

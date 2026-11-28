@@ -1,0 +1,8 @@
+---
+import {getCollection} from 'astro:content';
+import {build, html, catTitle, catOrder, short} from '../lib/tree';
+const {id = '', cat = ''} = Astro.props;
+const a = await getCollection('makaleler');
+const tree = build(a.map(e => ({segs: e.id.split('/').slice(0, -1), id: e.id, title: short(e.data.title), href: `/makale/${e.id}/`, order: e.data.order})), catTitle, catOrder);
+---
+<nav class="tree" aria-label="Kategoriler" set:html={html(tree, id, cat, '/kategori/')} />

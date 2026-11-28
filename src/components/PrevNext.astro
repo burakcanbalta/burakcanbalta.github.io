@@ -1,0 +1,5 @@
+---
+const {p, n, rel = []} = Astro.props;
+---
+<div class="pn">{p ? <a href={p.href}><small>← Önceki</small><br />{p.title}</a> : <span />}{n ? <a href={n.href}><small>Sonraki →</small><br />{n.title}</a> : <span />}</div>
+{rel.length > 0 && <><h3>İlgili yazılar</h3><div class="nl">{rel.map(r => <a href={r.href}>{r.title}</a>)}</div></>}

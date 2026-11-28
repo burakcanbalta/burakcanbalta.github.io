@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import certs from '../data/certs.json';
+---
+<Base title="Sertifikalar — burakcanbalta" desc="Sertifikalarım">
+  <h1>Sertifikalar</h1>
+  <div class="grid">{certs.map(c => <div class="card cert">{c.img && <img src={c.img} alt={c.name} loading="lazy" />}<h3>{c.name}</h3><p>{c.issuer}<br />{c.date}</p></div>)}</div>
+</Base>

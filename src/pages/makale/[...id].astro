@@ -1,0 +1,30 @@
+---
+import {getCollection, render} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Doc from '../../layouts/Doc.astro';
+import ArticlesNav from '../../components/ArticlesNav.astro';
+import PrevNext from '../../components/PrevNext.astro';
+import {build, find, catTitle, catOrder} from '../../lib/tree';
+export async function getStaticPaths() {
+  const a = await getCollection('makaleler');
+  const tree = build(a.map(e => ({segs: e.id.split('/').slice(0, -1), id: e.id, title: e.data.title, href: '', order: e.data.order})), catTitle, catOrder);
+  const sh = (x, e) => x.data.tags.filter(t => e.data.tags.includes(t)).length;
+  return a.map(e => {
+    const dir = e.id.split('/').slice(0, -1).join('/'), sib = find(tree, dir)!.items, i = sib.findIndex(x => x.id === e.id);
+    const get = x => x && a.find(y => y.id === x.id);
+    return {params: {id: e.id}, props: {e, dir, p: get(sib[i - 1]), n: get(sib[i + 1]), rel: a.filter(x => x !== e && sh(x, e) > 0).sort((x, y) => sh(y, e) - sh(x, e)).slice(0, 4)}};
+  });
+}
+const {e, dir, p, n, rel} = Astro.props;
+const {Content, headings} = await render(e);
+const L = x => x && {href: `/makale/${x.id}/`, title: x.data.title};
+const parts = dir ? dir.split('/') : [];
+---
+<Base title={`${e.data.title} — burakcanbalta`} desc={e.data.excerpt.slice(0, 200)} image={e.data.cover} type="article">
+  <ArticlesNav slot="side" id={e.id} cat={dir} />
+  <Doc {...e.data} headings={headings}>
+    <p class="crumb" slot="crumb"><a href="/makaleler/">Makaleler</a>{parts.map((_, i) => <> / <a href={`/kategori/${parts.slice(0, i + 1).join('/')}/`}>{catTitle(parts.slice(0, i + 1).join('/'))}</a></>)}</p>
+    <Content />
+    <PrevNext slot="after" p={L(p)} n={L(n)} rel={rel.map(L)} />
+  </Doc>
+</Base>

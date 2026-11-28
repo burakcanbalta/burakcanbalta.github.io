@@ -1,0 +1,11 @@
+{
+  "active-directory": {"title": "Active Directory", "desc": "AD saldırıları, Kerberos ve yanal hareket."},
+  "active-directory/kerberos-saldirilari": {"title": "Kerberos Saldırıları", "desc": "Golden, Silver, Diamond Ticket ve diğer Kerberos teknikleri."},
+  "web-guvenligi": {"title": "Web Güvenliği", "desc": "OWASP, kimlik doğrulama, API ve enjeksiyon zafiyetleri."},
+  "ag-guvenligi": {"title": "Ağ Güvenliği", "desc": "Ağ analizi, güvenlik duvarı ve yük dengeleyici testleri."},
+  "writeup": {"title": "Writeup’lar", "desc": "CTF ve laboratuvar çözümleri."},
+  "writeup/hack-the-box": {"title": "Hack The Box"},
+  "writeup/tryhackme": {"title": "TryHackMe"},
+  "writeup/hackviser": {"title": "Hackviser"},
+  "arastirma": {"title": "Araştırma", "desc": "RF, donanım ve fiziksel güvenlik çalışmaları."}
+}

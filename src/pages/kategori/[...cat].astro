@@ -1,0 +1,24 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticlesNav from '../../components/ArticlesNav.astro';
+import PostCard from '../../components/PostCard.astro';
+import {articlesTree, all, find, count, catTitle, catDesc} from '../../lib/tree';
+export async function getStaticPaths() {
+  const {tree} = await articlesTree();
+  return all(tree).map(k => ({params: {cat: k.path}, props: {path: k.path}}));
+}
+const {path} = Astro.props;
+const {a, tree} = await articlesTree();
+const node = find(tree, path)!;
+const byId = Object.fromEntries(a.map(e => [e.id, e]));
+const parts = path.split('/');
+---
+<Base title={`${node.name} — burakcanbalta`} desc={catDesc(path) || `${node.name} kategorisindeki yazılar`}>
+  <ArticlesNav slot="side" cat={path} />
+  <p class="crumb"><a href="/makaleler/">Makaleler</a>{parts.map((_, i) => <> / <a href={`/kategori/${parts.slice(0, i + 1).join('/')}/`}>{catTitle(parts.slice(0, i + 1).join('/'))}</a></>)}</p>
+  <h1>{node.name}</h1>
+  {catDesc(path) && <p class="intro">{catDesc(path)}</p>}
+  {node.kids.length > 0 && <div class="grid">{node.kids.map(k => <a class="card" href={`/kategori/${k.path}/`}><h3>{k.name}</h3><p>{catDesc(k.path)}</p><small>{count(k)} yazı</small></a>)}</div>}
+  <div class="feed">{node.items.map(i => <PostCard e={byId[i.id]} />)}</div>
+</Base>

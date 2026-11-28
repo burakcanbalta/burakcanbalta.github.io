@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+const odak = ['Active Directory', 'Buffer Overflow', 'Script yazma', 'Web güvenliği', 'Offensive Security'];
+const platformlar = [
+  {ad: 'Hack The Box', kul: 'burakbalta', url: 'https://profile.hackthebox.com/profile/019ce6ad-f017-715f-892e-4cba7bceb9bd', not: 'Machines, pro lab’lar ve CTF challenge’ları üzerinde pratik exploitation çalışmaları yapıyorum.'},
+  {ad: 'TryHackMe', kul: 'burakcanbalta', url: 'https://tryhackme.com/p/burakcanbalta', not: 'Oda ve laboratuvar çözümleriyle düzenli pratik yapıyorum.'}
+];
+const deneyim = [
+  {rol: 'Penetration Tester', kurum: 'BgTek Cyber Security · Stajyer', tarih: 'Tem 2026 — Eki 2026 · 3 ay', yer: 'Bursa, Türkiye · Hibrit', not: 'Bursa merkezli hibrit çalışma düzeninde pentest süreçlerine, saldırı senaryolarının kurgulanmasına ve raporlama aşamalarına katkı sağladım.'},
+  {rol: 'Student', kurum: 'Siber Vatan · Öğrenci', tarih: 'Ara 2025 — Devam ediyor', devam: true, not: 'Sızma testi ve ağ güvenliği dersleri alıyor, program kapsamındaki CTF’lerde aktif rol oynuyorum.'},
+  {rol: 'Technical Team Member', kurum: 'UluSiber — Uludağ Üniversitesi Siber Güvenlik Topluluğu', tarih: 'Kas 2025 — Kas 2026 · 1 yıl', not: 'Topluluğun teknik ekibinde etkinlik, eğitim ve proje süreçlerine katkı sağladım.'},
+  {rol: 'Cyber Security / Project Leader', kurum: 'Zerone Security · Stajyer', tarih: 'Tem 2025 — Eki 2025 · 4 ay', not: 'Web uygulamalarında XSS, SQLi, IDOR, LFI açıkları tespit ettim; malware analizi gerçekleştiren web tabanlı bir platform geliştirdim ve ekip liderliği yaptım.'}
+];
+const iletisim = [
+  ['GitHub', 'github.com/burakcanbalta', 'https://github.com/burakcanbalta'],
+  ['LinkedIn', 'in/burak-balta-976a64261', 'https://www.linkedin.com/in/burak-balta-976a64261/'],
+  ['YouTube', '@SiberPortal', 'https://www.youtube.com/@SiberPortal'],
+  ['E-posta', '082220004@ogr.uludag.edu.tr', 'mailto:082220004@ogr.uludag.edu.tr'],
+  ['E-posta', 'burakcanbalta@proton.me', 'mailto:burakcanbalta@proton.me']
+];
+---
+<Base title="Hakkımda — burakcanbalta" desc="Burak Can Balta: offensive security odaklı, Uludağ Üniversitesi Fizik öğrencisi. Hedef: OSCP.">
+  <section class="ab">
+    <h1>Burak Can Balta</h1>
+    <p class="intro">Uludağ Üniversitesi Fizik Bölümü öğrencisiyim. Siber güvenlikte offensive security odaklı ilerliyor; Active Directory, buffer overflow, script yazma ve web alanlarında dikey olarak çalışıyorum.</p>
+    <p>Hedefim <b>OSCP</b>. Bunun için Hack The Box ve TryHackMe’de düzenli lab çözüyor, videolar çekiyor, CTF writeup’larını videolu çözümlerle yayınlıyorum. GitHub’da güvenlik araçları geliştiriyorum.</p>
+    <div>{odak.map(o => <span class="tag chip">{o}</span>)}</div>
+    <div class="row"><a class="btn" href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV’mi aç</a><a class="btn o" href="https://github.com/burakcanbalta" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+  </section>
+
+  <h2>Pratik yaptığım platformlar</h2>
+  <div class="grid pl">{platformlar.map(p => (
+    <div class="card plat">
+      <small>{p.ad}</small>
+      <h3>{p.kul}</h3>
+      <p>{p.not}</p>
+      <a class="btn o" href={p.url} target="_blank" rel="noopener noreferrer">Profili görüntüle ↗</a>
+    </div>
+  ))}</div>
+
+  <h2>Deneyim ve öğrenme süreci</h2>
+  <p class="intro">Siber güvenlik alanındaki öğrenme ve gelişim sürecim.</p>
+  <ol class="tl">{deneyim.map(d => (
+    <li>
+      <h3>{d.rol}{d.devam && <span class="badge">Devam ediyor</span>}</h3>
+      <div class="org">{d.kurum}</div>
+      <div class="meta">{d.tarih}{d.yer && ` · ${d.yer}`}</div>
+      <p>{d.not}</p>
+    </li>
+  ))}</ol>
+
+  <h2>İletişim</h2>
+  <div class="nl ct">{iletisim.map(([ad, metin, url]) => <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}><small>{ad}</small> {metin}</a>)}</div>
+</Base>

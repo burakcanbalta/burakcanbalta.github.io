@@ -1,0 +1,25 @@
+---
+import {getCollection, render} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Doc from '../../layouts/Doc.astro';
+import NotesNav from '../../components/NotesNav.astro';
+import PrevNext from '../../components/PrevNext.astro';
+export async function getStaticPaths() {
+  const a = (await getCollection('notlar')).sort((x, y) => x.data.title.localeCompare(y.data.title, 'tr'));
+  return a.map(e => {
+    const l = a.filter(x => x.data.folder === e.data.folder), i = l.indexOf(e);
+    return {params: {id: e.data.sid}, props: {e, p: l[i - 1], n: l[i + 1]}};
+  });
+}
+const {e, p, n} = Astro.props;
+const {Content, headings} = await render(e);
+const L = x => x && {href: `/notlar/${x.data.sid}/`, title: x.data.title};
+---
+<Base title={`${e.data.title} — Notlar`} desc={`${e.data.folder} notu: ${e.data.title}`}>
+  <NotesNav slot="side" folder={e.data.folder} id={e.id} />
+  <Doc {...e.data} headings={headings}>
+    <p class="crumb" slot="crumb"><a href="/notlar/">Notlar</a> / {e.data.folder}{e.data.sub && ` / ${e.data.sub}`}</p>
+    <Content />
+    <PrevNext slot="after" p={L(p)} n={L(n)} />
+  </Doc>
+</Base>

@@ -1,0 +1,18 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticlesNav from '../../components/ArticlesNav.astro';
+import {build, count, catTitle, catDesc, catOrder, short} from '../../lib/tree';
+const a = await getCollection('makaleler');
+const tree = build(a.map(e => ({segs: e.id.split('/').slice(0, -1), id: e.id, title: short(e.data.title), href: `/makale/${e.id}/`, order: e.data.order})), catTitle, catOrder);
+---
+<Base title="Makaleler — burakcanbalta" desc="Kategorilere göre düzenlenmiş makaleler ve writeup’lar.">
+  <ArticlesNav slot="side" />
+  <h1>Makaleler</h1>
+  <p class="intro">Konulara göre klasörlenmiş yazılar. Soldaki ağaçtan da gezebilirsin.</p>
+  <div class="grid">{tree.kids.map(k => (
+    <a class="card" href={`/kategori/${k.path}/`}><h3>{k.name}</h3><p>{catDesc(k.path)}</p>
+    <small>{count(k)} yazı{k.kids.length > 0 && ` · ${k.kids.map(x => x.name).join(', ')}`}</small></a>
+  ))}</div>
+  <p><a class="btn o" href="/yazilar/">Tüm yazılar (tarihe göre) →</a></p>
+</Base>

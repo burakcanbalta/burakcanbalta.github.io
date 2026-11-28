@@ -1,0 +1,17 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import NotesNav from '../../components/NotesNav.astro';
+const all = await getCollection('notlar');
+const f = {};
+all.forEach(n => { const x = f[n.data.folder] ??= {c: 0, d: 0}; x.c++; x.d = Math.max(x.d, +n.data.date); });
+const last = all.sort((a, b) => +b.data.date - +a.data.date).slice(0, 12);
+const fd = d => new Date(d).toLocaleDateString('tr-TR', {day: 'numeric', month: 'long', year: 'numeric'});
+---
+<Base title="Notlar — burakcanbalta" desc="Pentest notları ve cheat sheet’ler.">
+  <NotesNav slot="side" />
+  <h1>Notlar</h1>
+  <div class="grid">{Object.entries(f).map(([k, v]) => <div class="card"><h3>{k}</h3><p>{v.c} not · {fd(v.d)}</p></div>)}</div>
+  <h2>Son güncellenen notlar</h2>
+  <div class="nl">{last.map(n => <a href={`/notlar/${n.data.sid}/`}>{n.data.title} <small>{n.data.folder} · {fd(n.data.date)}</small></a>)}</div>
+</Base>
