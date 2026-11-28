@@ -74,3 +74,4 @@ h2{margin-top:1.6em}
 .tl h3{font-size:21px;margin-bottom:2px}.tl .org{font-weight:500}.tl p{margin:8px 0 0;color:var(--mute)}
 .badge{display:inline-block;margin-left:10px;font:500 12px "IBM Plex Sans",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 10px;vertical-align:middle}
 .ct{max-width:760px}.ct small{display:inline-block;min-width:76px}
+.cg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.cert .sk{margin-top:10px}.cert .cid{display:block;word-break:break-all;margin:10px 0}.cert .btn{margin-top:6px;padding:6px 14px;font-size:14px}
