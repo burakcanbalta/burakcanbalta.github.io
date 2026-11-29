@@ -2,13 +2,33 @@
 import Base from '../layouts/Base.astro';
 import v from '../data/videolar.json';
 const card = x => ({...x, img: `https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`, url: `https://www.youtube.com/watch?v=${x.id}`});
+const kategoriler = ['Windows AD', 'Windows', 'Linux'];
 ---
-<Base title="Videolar — burakcanbalta" desc="YouTube’da paylaştığım OSCP hazırlık serisi ve HackTheBox çözüm videoları.">
+<Base title="Videolar — burakcanbalta" desc="YouTube’da paylaştığım OSCP hazırlık serisi, OSCP tarzı makine çözümleri ve diğer HackTheBox videoları.">
   <h1>Videolar</h1>
-  <p class="intro">SiberPortal YouTube kanalımda OSCP hazırlık serisi ve HackTheBox çözümlerini videolu anlatıyorum. <a href="https://www.youtube.com/@SiberPortal" target="_blank" rel="noopener noreferrer">Kanala git ↗</a></p>
-  <div class="row">{v.oynatma_listeleri.map(p => <a class="btn o" href={p.url} target="_blank" rel="noopener noreferrer">{p.ad} ↗</a>)}</div>
+  <p class="intro">SiberPortal YouTube kanalımda OSCP hazırlık serisi ve HackTheBox çözümlerini videolu anlatıyorum.</p>
+  <p><a class="btn" href="https://www.youtube.com/@SiberPortal" target="_blank" rel="noopener noreferrer">Kanala git ↗</a></p>
+
   <h2>OSCP Hazırlık serisi</h2>
   <div class="grid vg">{v.seri.map(card).map(x => <a class="card vcard" href={x.url} target="_blank" rel="noopener noreferrer"><img src={x.img} alt="" loading="lazy" /><h3>{x.t}</h3></a>)}</div>
-  <h2>HackTheBox çözüm videoları</h2>
-  <div class="grid vg">{v.writeup.map(card).map(x => <a class="card vcard" href={x.url} target="_blank" rel="noopener noreferrer"><img src={x.img} alt="" loading="lazy" /><h3>{x.t}</h3></a>)}</div>
+
+  <h2>OSCP tarzı makineler — çözümlerim</h2>
+  <p class="intro">PEN-200 müfredatına paralel, topluluğun OSCP hazırlık listesindeki retired HTB makinelerinden şu ana kadar çözdüklerim.</p>
+  {kategoriler.map(k => {
+    const l = v.oscp_makineler.filter(m => m.kategori === k);
+    return l.length > 0 && <>
+      <h3 class="catlabel">{k}</h3>
+      <div class="nl om">{l.map(m => (
+        <a href={m.tur === 'video' ? `https://www.youtube.com/watch?v=${m.id}` : m.href} target={m.tur === 'video' ? '_blank' : undefined} rel={m.tur === 'video' ? 'noopener noreferrer' : undefined}>
+          {m.ad} <span class="tag">{m.tur === 'video' ? 'Video' : 'Writeup'}</span>
+        </a>
+      ))}</div>
+    </>;
+  })}
+
+  <h2>Diğer HackTheBox çözümleri</h2>
+  <div class="grid vg">{v.htb_diger.map(card).map(x => <a class="card vcard" href={x.url} target="_blank" rel="noopener noreferrer"><img src={x.img} alt="" loading="lazy" /><h3>{x.t}</h3></a>)}</div>
+
+  <h2>Araç ve teknik anlatım videoları</h2>
+  <div class="grid vg">{v.araclar.map(card).map(x => <a class="card vcard" href={x.url} target="_blank" rel="noopener noreferrer"><img src={x.img} alt="" loading="lazy" /><h3>{x.t}</h3></a>)}</div>
 </Base>
