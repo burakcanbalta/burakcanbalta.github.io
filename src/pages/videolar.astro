@@ -18,9 +18,15 @@ const kategoriler = ['Windows AD', 'Windows', 'Linux'];
     const l = v.oscp_makineler.filter(m => m.kategori === k);
     return l.length > 0 && <>
       <h3 class="catlabel">{k}</h3>
-      <div class="nl om">{l.map(m => (
-        <a href={m.tur === 'video' ? `https://www.youtube.com/watch?v=${m.id}` : m.href} target={m.tur === 'video' ? '_blank' : undefined} rel={m.tur === 'video' ? 'noopener noreferrer' : undefined}>
-          {m.ad} <span class="tag">{m.tur === 'video' ? 'Video' : 'Writeup'}</span>
+      <div class="grid vg">{l.map(m => m.tur === 'video' ? (
+        <a class="card vcard" href={`https://www.youtube.com/watch?v=${m.id}`} target="_blank" rel="noopener noreferrer">
+          <img src={`https://i.ytimg.com/vi/${m.id}/hqdefault.jpg`} alt="" loading="lazy" />
+          <h3>{m.ad}</h3>
+        </a>
+      ) : (
+        <a class="card vcard writeup" href={m.href}>
+          <span class="wimg"><span class="tag">Writeup</span></span>
+          <h3>{m.ad}</h3>
         </a>
       ))}</div>
     </>;
