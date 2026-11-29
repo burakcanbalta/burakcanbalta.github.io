@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
+import {svg} from '../lib/icons';
 const {title, desc = '', image, type = 'website'} = Astro.props;
 const p = Astro.url.pathname;
-const nav = [['/makaleler/', 'Makaleler'], ['/notlar/', 'Notlar'], ['/sertifikalar/', 'Sertifikalar'], ['/hakkimda/', 'Hakkımda']];
+const blog = [['/makaleler/', 'Makaleler'], ['/notlar/', 'Notlar'], ['/sertifikalar/', 'Sertifikalar']];
 const on = h => h === '/makaleler/' ? /^\/(makaleler|kategori|makale|yazilar)(\/|$)/.test(p) : p.startsWith(h);
+const soc = [['gh', 'GitHub', 'https://github.com/burakcanbalta'], ['in', 'LinkedIn', 'https://www.linkedin.com/in/burak-balta-976a64261/'], ['yt', 'YouTube', 'https://www.youtube.com/@SiberPortal'], ['rss', 'RSS', '/rss.xml']];
 const url = new URL(p, Astro.site).href;
 const img = image && new URL(image, Astro.site).href;
 ---
@@ -12,41 +14,50 @@ const img = image && new URL(image, Astro.site).href;
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{title}</title>
 <meta name="description" content={desc}>
 <link rel="canonical" href={url}>
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="alternate" type="application/rss+xml" title="burakcanbalta" href="/rss.xml">
 <meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:type" content={type}><meta property="og:url" content={url}>
 {img && <meta property="og:image" content={img}>}<meta name="twitter:card" content={img ? 'summary_large_image' : 'summary'}>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-<script is:inline>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script is:inline src="/theme.js"></script>
 </head>
 <body>
 <div class="prog" id="prog"></div>
 <div class="wrap">
 <aside>
-  <a class="brand" href="/"><img class="av" src="/logo.svg" alt="" width="44" height="44" /><span class="name">burakcanbalta</span></a>
-  <nav class="mn">{nav.map(([h, l]) => <a href={h} class={on(h) ? 'on' : ''}>{l}</a>)}</nav>
+  <a class="brand" href="/">
+    <img class="logo" src="/sharingan.png" alt="" width="112" height="112">
+    <span class="name">burakcanbalta</span>
+    <span class="tagline"><b>$</b> offensive security<i>_</i></span>
+  </a>
+  <div class="sec"><span>//</span> BLOG</div>
+  <nav class="mn">{blog.map(([h, l]) => <a href={h} class={on(h) ? 'on' : ''}>{l}</a>)}</nav>
   <slot name="side" />
+  <div class="sec"><span>//</span> BEN</div>
+  <nav class="mn"><a href="/hakkimda/" class={p.startsWith('/hakkimda') ? 'on' : ''}>Hakkımda</a></nav>
+  <div class="soc">{soc.map(([k, n, u]) => <a class={`sb ${k}`} href={u} aria-label={n} title={n} target={u.startsWith('http') ? '_blank' : undefined} rel={u.startsWith('http') ? 'noopener noreferrer' : undefined} set:html={svg(k)} />)}</div>
   <button class="tg" id="tg" type="button">Temayı değiştir</button>
+  <div class="afoot">© {new Date().getFullYear()}. burakcanbalta</div>
 </aside>
 <main>
   <div class="top"><div id="search"></div></div>
   <slot />
-  <footer class="ft">© {new Date().getFullYear()} burakcanbalta · <a href="/rss.xml">RSS</a> · <a href="https://github.com/burakcanbalta" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 </main>
 </div>
 <script is:inline src="/pagefind/pagefind-ui.js"></script>
-<script is:inline>
-addEventListener('DOMContentLoaded',function(){if(window.PagefindUI)new PagefindUI({element:'#search',showImages:false,translations:{placeholder:'Makale veya not ara…',clear_search:'Temizle',load_more:'Daha fazla',zero_results:'[SEARCH_TERM] için sonuç yok',many_results:'[COUNT] sonuç',one_result:'1 sonuç',searching:'Aranıyor…'}})});
-addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){var i=document.querySelector('#search input');if(i){e.preventDefault();i.focus()}}});
-</script>
+<script is:inline src="/init.js"></script>
 <script>
 const $ = (s: string) => document.querySelector(s) as HTMLElement | null;
 $('#tg')!.onclick = () => { const d = document.documentElement, n = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = n; try { localStorage.setItem('theme', n); } catch {} };
+const bad = (i: HTMLImageElement) => i.closest('.plat')?.classList.add('fail');
+document.querySelectorAll<HTMLImageElement>('img.bg').forEach(i => { if (i.complete && i.naturalWidth === 0) bad(i); });
+document.addEventListener('error', e => { const t = e.target; if (t instanceof HTMLImageElement && t.classList.contains('bg')) bad(t); }, true);
 document.querySelectorAll('.md pre').forEach(p => {
   const b = document.createElement('button'); b.className = 'cp'; b.type = 'button'; b.textContent = 'Kopyala';
   b.onclick = () => navigator.clipboard.writeText((p.querySelector('code') ?? p).textContent ?? '').then(() => { b.textContent = 'Kopyalandı'; setTimeout(() => b.textContent = 'Kopyala', 1200); });

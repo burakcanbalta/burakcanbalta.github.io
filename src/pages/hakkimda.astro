@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import {svg} from '../lib/icons';
 const odak = ['Active Directory', 'Buffer Overflow', 'Script yazma', 'Web güvenliği', 'Offensive Security'];
 const platformlar = [
-  {ad: 'Hack The Box', kul: 'burakbalta', url: 'https://profile.hackthebox.com/profile/019ce6ad-f017-715f-892e-4cba7bceb9bd', not: 'Machines, pro lab’lar ve CTF challenge’ları üzerinde pratik exploitation çalışmaları yapıyorum.'},
-  {ad: 'TryHackMe', kul: 'burakcanbalta', url: 'https://tryhackme.com/p/burakcanbalta', not: 'Oda ve laboratuvar çözümleriyle düzenli pratik yapıyorum.'}
+  {ad: 'Hack The Box', kul: 'burakbalta', url: 'https://profile.hackthebox.com/profile/019ce6ad-f017-715f-892e-4cba7bceb9bd', img: 'https://www.hackthebox.eu/badge/image/2381172'},
+  {ad: 'TryHackMe', kul: 'burakcanbalta', url: 'https://tryhackme.com/p/burakcanbalta', img: 'https://tryhackme-badges.s3.amazonaws.com/burakcanbalta.png'}
 ];
 const deneyim = [
   {rol: 'Penetration Tester', kurum: 'BgTek Cyber Security · Stajyer', tarih: 'Tem 2026 — Eki 2026 · 3 ay', yer: 'Bursa, Türkiye · Hibrit', not: 'Bursa merkezli hibrit çalışma düzeninde pentest süreçlerine, saldırı senaryolarının kurgulanmasına ve raporlama aşamalarına katkı sağladım.'},
@@ -12,11 +13,12 @@ const deneyim = [
   {rol: 'Cyber Security / Project Leader', kurum: 'Zerone Security · Stajyer', tarih: 'Tem 2025 — Eki 2025 · 4 ay', not: 'Web uygulamalarında XSS, SQLi, IDOR, LFI açıkları tespit ettim; malware analizi gerçekleştiren web tabanlı bir platform geliştirdim ve ekip liderliği yaptım.'}
 ];
 const iletisim = [
-  ['GitHub', 'github.com/burakcanbalta', 'https://github.com/burakcanbalta'],
-  ['LinkedIn', 'in/burak-balta-976a64261', 'https://www.linkedin.com/in/burak-balta-976a64261/'],
-  ['YouTube', '@SiberPortal', 'https://www.youtube.com/@SiberPortal'],
-  ['E-posta', '082220004@ogr.uludag.edu.tr', 'mailto:082220004@ogr.uludag.edu.tr'],
-  ['E-posta', 'burakcanbalta@proton.me', 'mailto:burakcanbalta@proton.me']
+  {k: 'doc', ad: 'CV’m', alt: 'Özgeçmişimi görüntüle', url: '/cv.pdf', cv: true},
+  {k: 'gh', ad: 'GitHub', alt: 'github.com/burakcanbalta', url: 'https://github.com/burakcanbalta'},
+  {k: 'in', ad: 'LinkedIn', alt: 'in/burak-balta-976a64261', url: 'https://www.linkedin.com/in/burak-balta-976a64261/'},
+  {k: 'yt', ad: 'YouTube', alt: '@SiberPortal', url: 'https://www.youtube.com/@SiberPortal'},
+  {k: 'mail', ad: 'E-posta', alt: '082220004@ogr.uludag.edu.tr', url: 'mailto:082220004@ogr.uludag.edu.tr'},
+  {k: 'mail', ad: 'E-posta', alt: 'burakcanbalta@proton.me', url: 'mailto:burakcanbalta@proton.me'}
 ];
 ---
 <Base title="Hakkımda — burakcanbalta" desc="Burak Can Balta: offensive security odaklı, Uludağ Üniversitesi Fizik öğrencisi. Hedef: OSCP.">
@@ -25,15 +27,13 @@ const iletisim = [
     <p class="intro">Uludağ Üniversitesi Fizik Bölümü öğrencisiyim. Siber güvenlikte offensive security odaklı ilerliyor; Active Directory, buffer overflow, script yazma ve web alanlarında dikey olarak çalışıyorum.</p>
     <p>Hedefim <b>OSCP</b>. Bunun için Hack The Box ve TryHackMe’de düzenli lab çözüyor, videolar çekiyor, CTF writeup’larını videolu çözümlerle yayınlıyorum. GitHub’da güvenlik araçları geliştiriyorum.</p>
     <div>{odak.map(o => <span class="tag chip">{o}</span>)}</div>
-    <div class="row"><a class="btn" href="/cv.pdf" target="_blank" rel="noopener noreferrer">CV’mi aç</a><a class="btn o" href="https://github.com/burakcanbalta" target="_blank" rel="noopener noreferrer">GitHub</a></div>
   </section>
 
   <h2>Pratik yaptığım platformlar</h2>
   <div class="grid pl">{platformlar.map(p => (
     <div class="card plat">
-      <small>{p.ad}</small>
-      <h3>{p.kul}</h3>
-      <p>{p.not}</p>
+      <img class="bg" src={p.img} alt={`${p.ad} profil rozeti — ${p.kul}`} loading="lazy" />
+      <div class="fb"><small>{p.ad}</small><h3>{p.kul}</h3></div>
       <a class="btn o" href={p.url} target="_blank" rel="noopener noreferrer">Profili görüntüle ↗</a>
     </div>
   ))}</div>
@@ -50,5 +50,11 @@ const iletisim = [
   ))}</ol>
 
   <h2>İletişim</h2>
-  <div class="nl ct">{iletisim.map(([ad, metin, url]) => <a href={url} target={url.startsWith('http') ? '_blank' : undefined} rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}><small>{ad}</small> {metin}</a>)}</div>
+  <div class="cgrid">{iletisim.map(c => (
+    <a class:list={['cc', c.cv && 'cv']} href={c.url} target={c.url.startsWith('mailto') ? undefined : '_blank'} rel={c.url.startsWith('mailto') ? undefined : 'noopener noreferrer'}>
+      <span class={`ic ${c.k}`} set:html={svg(c.k)} />
+      <span><b>{c.ad}</b><small>{c.alt}</small></span>
+      <span class="ar">↗</span>
+    </a>
+  ))}</div>
 </Base>

@@ -1,0 +1,2 @@
+if(window.PagefindUI)new PagefindUI({element:'#search',showImages:false,translations:{placeholder:'Makale veya not ara…',clear_search:'Temizle',load_more:'Daha fazla',zero_results:'[SEARCH_TERM] için sonuç yok',many_results:'[COUNT] sonuç',one_result:'1 sonuç',searching:'Aranıyor…'}});
+addEventListener('keydown',function(e){if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){var i=document.querySelector('#search input');if(i){e.preventDefault();i.focus()}}});

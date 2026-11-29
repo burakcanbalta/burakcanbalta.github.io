@@ -75,3 +75,30 @@ h2{margin-top:1.6em}
 .badge{display:inline-block;margin-left:10px;font:500 12px "IBM Plex Sans",sans-serif;background:var(--red);color:#fff;border-radius:20px;padding:1px 10px;vertical-align:middle}
 .ct{max-width:760px}.ct small{display:inline-block;min-width:76px}
 .cg{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.cert .sk{margin-top:10px}.cert .cid{display:block;word-break:break-all;margin:10px 0}.cert .btn{margin-top:6px;padding:6px 14px;font-size:14px}
+/* --- hackndo tarzı sidebar --- */
+aside{padding:0;gap:0}
+.brand{flex-direction:column;gap:10px;padding:34px 22px 12px;text-align:center}
+.logo{width:112px;height:112px;border-radius:50%;display:block}
+.name{font:800 27px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.tagline{font:13px "IBM Plex Mono",monospace;color:var(--mute)}.tagline b{color:var(--red)}
+.tagline i{font-style:normal}@media(prefers-reduced-motion:no-preference){.tagline i{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}}
+.sec{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.14em;color:var(--mute);margin:26px 22px 8px}.sec span{color:var(--red)}
+nav.mn a{font:14px "IBM Plex Mono",monospace;border-radius:0;padding:10px 22px}
+.tree{margin:8px 22px 0}
+.soc{display:flex;gap:12px;justify-content:center;margin:28px 0 16px}
+.sb,.ic{display:grid;place-items:center;border-radius:50%;color:#fff;border:1px solid var(--line);flex:none;text-decoration:none}
+.sb{width:30px;height:30px}.sb svg{width:15px;height:15px}.ic{width:42px;height:42px}.ic svg{width:21px;height:21px}
+.gh{background:#24292f}.in{background:#0a66c2}.yt{background:#c4302b}.rss{background:#d99a1a}.ic.mail{background:#5c6272}.ic.doc{background:#fff;color:var(--red)}
+.tg{margin:8px 22px 0;align-self:flex-start}
+.afoot{margin-top:auto;border-top:1px solid var(--line);padding:16px 22px;text-align:center;font:12px "IBM Plex Mono",monospace;color:var(--mute)}
+.afoot{margin-top:18px}
+@media(min-width:781px){.afoot{margin-top:auto}aside{min-height:100vh}}
+/* --- hakkımda --- */
+.plat{text-align:center}.plat .bg{max-width:100%;height:auto;margin:0 auto 16px;display:block;border-radius:8px}
+.plat .fb{display:none}.plat.fail .fb{display:block;margin-bottom:12px}.plat.fail .bg{display:none}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;max-width:820px}
+.cc{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.cc:hover{border-color:var(--red);transform:translateY(-2px)}
+.cc b{display:block;font-weight:500}.cc small{display:block;word-break:break-all}.cc .ar{margin-left:auto;color:var(--mute)}
+.cc.cv{background:var(--red);border-color:var(--red);color:#fff}.cc.cv small,.cc.cv .ar{color:#ffffffcc}
+.hero{padding:28px 0 4px}
