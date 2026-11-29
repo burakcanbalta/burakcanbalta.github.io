@@ -102,3 +102,4 @@ nav.mn a{font:14px "IBM Plex Mono",monospace;border-radius:0;padding:10px 22px}
 .cc b{display:block;font-weight:500}.cc small{display:block;word-break:break-all}.cc .ar{margin-left:auto;color:var(--mute)}
 .cc.cv{background:var(--red);border-color:var(--red);color:#fff}.cc.cv small,.cc.cv .ar{color:#ffffffcc}
 .hero{padding:28px 0 4px}
+.tagline{font-size:12px;line-height:1.5;max-width:220px}
