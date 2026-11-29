@@ -102,4 +102,9 @@ nav.mn a{font:14px "IBM Plex Mono",monospace;border-radius:0;padding:10px 22px}
 .cc b{display:block;font-weight:500}.cc small{display:block;word-break:break-all}.cc .ar{margin-left:auto;color:var(--mute)}
 .cc.cv{background:var(--red);border-color:var(--red);color:#fff}.cc.cv small,.cc.cv .ar{color:#ffffffcc}
 .hero{padding:28px 0 4px}
-.tagline{font-size:12px;line-height:1.5;max-width:220px}
+.pr{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.proj{position:relative;padding-top:38px}
+.plang{position:absolute;top:14px;right:16px;font:600 11px "IBM Plex Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+.proj .ar2{display:inline-block;margin-top:10px;font-size:13px;color:var(--red)}
+.vg{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.vcard{padding:0;overflow:hidden}.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.vcard h3{font-size:16px;margin:12px 14px 14px}

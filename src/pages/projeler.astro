@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import projeler from '../data/projeler.json';
+---
+<Base title="Projeler — burakcanbalta" desc="GitHub'da geliştirdiğim güvenlik araçları.">
+  <h1>Projeler</h1>
+  <p class="intro">GitHub’da geliştirdiğim, çoğu kendi lab ortamım ve CTF çalışmalarım için yazdığım güvenlik araçları.</p>
+  <div class="grid pr">{projeler.map(p => (
+    <a class="card proj" href={`https://github.com/burakcanbalta/${p.repo}`} target="_blank" rel="noopener noreferrer">
+      <div class="plang">{p.dil}</div>
+      <h3>{p.ad}</h3>
+      <p>{p.ozet}</p>
+      <span class="ar2">GitHub’da gör ↗</span>
+    </a>
+  ))}</div>
+  <p class="sec"><b>Not:</b> Bu araçlar kendi lab ortamım ve izinli test senaryolarım için yazıldı; yalnızca üzerinde yetkiniz olan sistemlerde kullanın.</p>
+</Base>

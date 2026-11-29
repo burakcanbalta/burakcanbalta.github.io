@@ -1,0 +1,24 @@
+{
+  "oynatma_listeleri": [
+    {"ad": "OSCP Hazırlık (ders anlatımı)", "url": "https://youtube.com/playlist?list=PLZPU4QkUl-50"},
+    {"ad": "OSCP CTF çözümleri", "url": "https://youtube.com/playlist?list=PLVFvz2KUxQjU"}
+  ],
+  "seri": [
+    {"id": "z9TFQGDk6zQ", "t": "OSCP Hazırlık | #1 - Active Directory Giriş"},
+    {"id": "NzIypNFp86A", "t": "OSCP Hazırlık | #2 - Kerberos Authentication Temelleri"},
+    {"id": "FGpgpzgS3HU", "t": "OSCP Hazırlık | #3 - NTLM Authentication ve Hash Türleri"},
+    {"id": "KLVQe8GtMzc", "t": "OSCP Hazırlık | #4 - AD Nesneleri"},
+    {"id": "pOaWCm5xUes", "t": "OSCP Hazırlık | #5 - AD İzin Modeli"},
+    {"id": "nXO28_TtOnA", "t": "OSCP Hazırlık | #6 - Group Policy Objects (GPO)"}
+  ],
+  "writeup": [
+    {"id": "cfmFzVuOKd4", "t": "HackTheBox - GreenHorn"},
+    {"id": "SS3OESE4LN8", "t": "HackTheBox - Cicada"},
+    {"id": "RT6hAWpqBBU", "t": "HackTheBox - Chemistry"},
+    {"id": "l7rGC-FU0gA", "t": "HackTheBox - CozyHosting"},
+    {"id": "zR1R6-QWgIk", "t": "HackTheBox - Devvortex"},
+    {"id": "8fjd_VVnXWQ", "t": "HackTheBox - Busqueda"},
+    {"id": "J3rmIfM3peE", "t": "HackTheBox - BoardLight"},
+    {"id": "7uX_qEgnAzI", "t": "HackTheBox - Active"}
+  ]
+}

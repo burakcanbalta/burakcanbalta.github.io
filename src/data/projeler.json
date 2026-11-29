@@ -1,0 +1,9 @@
+[
+  {"ad": "SQLiScan Pro", "repo": "SQLiScan-Pro", "dil": "Python", "ozet": "Asenkron çalışan SQL Injection tarama ve istismar aracı. Error-based, blind ve diğer SQLi türlerini tespit ediyor ve uygun olduğunda veri çekebiliyor."},
+  {"ad": "SSRF Tool", "repo": "SSRF-Tool", "dil": "Python", "ozet": "Baseline-diff mantığıyla çalışan çok modüllü SSRF test aracı. Loopback bypass payload’ları üretir, sonuçları zararsız bir baseline isteğiyle kıyaslayarak false-positive’leri eler."},
+  {"ad": "GhostVPN Ultra", "repo": "ghostvpn", "dil": "Python", "ozet": "VPN, Tor ve SOCKS5 proxy’yi; trafik gizleme, sandbox tespiti ve kendini imha mekanizmalarıyla birleştiren tek dosyalık gizlilik araç seti."},
+  {"ad": "HoneyTrapTR", "repo": "honeypot", "dil": "Python", "ozet": "Gerçekçi bir SSH ortamı taklit eden, yetkisiz erişim denemelerini kaydedip analiz eden honeypot."},
+  {"ad": "Ultimate Web Pentest", "repo": "webscanner", "dil": "Python", "ozet": "SQLi, XSS, LFI ve Broken Access Control gibi yaygın web zafiyetlerini payload tabanlı motoruyla tarayan modüler araç."},
+  {"ad": "Linux IP/MAC Değiştirici", "repo": "ipmachanger", "dil": "Python", "ozet": "Linux sistemlerde ağ arayüzünün IP ve MAC adresini hızlıca, rastgele ya da manuel olarak değiştiren küçük bir araç."},
+  {"ad": "SSH BruteForce GUI", "repo": "ssh-bruteforce", "dil": "Python", "ozet": "PyQt5 arayüzlü, Paramiko tabanlı SSH brute-force aracı. Wordlist seçimi ve gerçek zamanlı log takibi sunuyor."}
+]

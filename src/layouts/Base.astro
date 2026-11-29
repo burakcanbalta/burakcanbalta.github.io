@@ -3,11 +3,11 @@ import '../styles/global.css';
 import {svg} from '../lib/icons';
 const {title, desc = '', image, type = 'website'} = Astro.props;
 const p = Astro.url.pathname;
-const blog = [['/makaleler/', 'Makaleler'], ['/notlar/', 'Notlar'], ['/sertifikalar/', 'Sertifikalar']];
+const blog = [['/makaleler/', 'Makaleler'], ['/notlar/', 'Notlar'], ['/projeler/', 'Projeler'], ['/videolar/', 'Videolar'], ['/sertifikalar/', 'Sertifikalar']];
 const on = h => h === '/makaleler/' ? /^\/(makaleler|kategori|makale|yazilar)(\/|$)/.test(p) : p.startsWith(h);
 const soc = [['gh', 'GitHub', 'https://github.com/burakcanbalta'], ['in', 'LinkedIn', 'https://www.linkedin.com/in/burak-balta-976a64261/'], ['yt', 'YouTube', 'https://www.youtube.com/@SiberPortal'], ['rss', 'RSS', '/rss.xml']];
 const url = new URL(p, Astro.site).href;
-const img = image && new URL(image, Astro.site).href;
+const img = new URL(image || '/og/default.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="tr">
@@ -22,7 +22,7 @@ const img = image && new URL(image, Astro.site).href;
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="alternate" type="application/rss+xml" title="burakcanbalta" href="/rss.xml">
 <meta property="og:title" content={title}><meta property="og:description" content={desc}><meta property="og:type" content={type}><meta property="og:url" content={url}>
-{img && <meta property="og:image" content={img}>}<meta name="twitter:card" content={img ? 'summary_large_image' : 'summary'}>
+<meta property="og:image" content={img}><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
 <script is:inline src="/theme.js"></script>
@@ -34,7 +34,7 @@ const img = image && new URL(image, Astro.site).href;
   <a class="brand" href="/">
     <img class="logo" src="/sharingan.png" alt="" width="112" height="112">
     <span class="name">burakcanbalta</span>
-    <span class="tagline"><b>$</b> Sono Sharingan... omae wa doko made mieteiru? <i>_</i></span>
+    <span class="tagline"><b>$</b> offensive security<i>_</i></span>
   </a>
   <div class="sec"><span>//</span> BLOG</div>
   <nav class="mn">{blog.map(([h, l]) => <a href={h} class={on(h) ? 'on' : ''}>{l}</a>)}</nav>
