@@ -110,3 +110,5 @@ nav.mn a{font:14px "IBM Plex Mono",monospace;border-radius:0;padding:10px 22px}
 .vcard{padding:0;overflow:hidden}.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.vcard h3{font-size:16px;margin:12px 14px 14px}
 .catlabel{font-size:15px;color:var(--mute);margin:18px 0 4px}
 .om{max-width:560px;margin-bottom:8px}.om a{display:flex;align-items:center;justify-content:space-between}
+.vcard.writeup .wimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:var(--code)}
+.vcard.writeup .tag{margin:0;font-size:13px}
