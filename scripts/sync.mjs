@@ -9,6 +9,8 @@ if (!process.env.PENTEST_DIR) {
   else execSync(`git clone -q --filter=blob:none ${REPO} ${SRC}`, {stdio: 'inherit'});
 }
 const OUT = 'src/content/notlar';
+let OVR = {};
+try { OVR = JSON.parse(fs.readFileSync('scripts/basliklar.json', 'utf8')); } catch {}
 fs.rmSync(OUT, {recursive: true, force: true});
 const dates = {};
 let cur = '';
@@ -32,9 +34,17 @@ for (const fp of files.sort()) {
   if (body.trim().length < 20) continue;
   const file = parts.at(-1), stem = file.replace(/\.(md|txt)$/i, '');
   if (/\.txt$/i.test(file)) body = '```\n' + body.replace(/```/g, '` ``') + '\n```';
-  let title = stem.replace(/[-_]+/g, ' ').trim();
-  const m = body.split('\n').slice(0, 10).findIndex(l => /^# \S/.test(l));
-  if (m > -1 && !body.startsWith('```')) { const ls = body.split('\n'); title = ls[m].slice(2).trim(); ls.splice(m, 1); body = ls.join('\n'); }
+  const ls0 = body.split('\n'), first = ls0.findIndex(l => l.trim() !== '');
+  let title = '', fromFile = false;
+  if (first > -1 && /^# \S/.test(ls0[first])) { title = ls0[first].slice(2).trim(); ls0.splice(first, 1); body = ls0.join('\n'); }
+  if (!title) {
+    fromFile = true;
+    title = stem.replace(/[-_]+/g, ' ').trim();
+    title = title.charAt(0).toUpperCase() + title.slice(1);
+    if (title.length <= 8 && parts.length > 2) title = `${parts[parts.length - 2]} — ${title}`;
+  }
+  const key = [...parts.slice(0, -1), stem].join('/').toLowerCase();
+  if (OVR[key]) title = OVR[key];
   let sid = [...parts.slice(0, -1), stem].map(slug).join('/'), k = 2;
   while (used.has(sid)) sid = sid.replace(/(-\d+)?$/, '-' + k++);
   used.add(sid);

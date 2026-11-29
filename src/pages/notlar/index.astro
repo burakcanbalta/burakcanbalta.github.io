@@ -11,7 +11,7 @@ const fd = d => new Date(d).toLocaleDateString('tr-TR', {day: 'numeric', month: 
 <Base title="Notlar — burakcanbalta" desc="Pentest notları ve cheat sheet’ler.">
   <NotesNav slot="side" />
   <h1>Notlar</h1>
-  <div class="grid">{Object.entries(f).map(([k, v]) => <div class="card"><h3>{k}</h3><p>{v.c} not · {fd(v.d)}</p></div>)}</div>
+  <div class="grid">{Object.entries(f).sort((x, y) => x[0].localeCompare(y[0], 'tr')).map(([k, v]) => <div class="card"><h3>{k}</h3><p>{v.c} not · {fd(v.d)}</p></div>)}</div>
   <h2>Son güncellenen notlar</h2>
   <div class="nl">{last.map(n => <a href={`/notlar/${n.data.sid}/`}>{n.data.title} <small>{n.data.folder} · {fd(n.data.date)}</small></a>)}</div>
 </Base>
