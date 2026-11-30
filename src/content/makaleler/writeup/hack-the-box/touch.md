@@ -5,11 +5,7 @@ tags: ["Windows", "Kiosk Mode Bypass", "RDP", "MySQL UDF", "Privilege Escalation
 excerpt: "Nexion DeviceHub kiosk panelindeki seri numarası doğrulamasının fuzzing ile atlatılması, RDP ile bağlanılan kiosk uygulamasındaki bir hatayla cmd.exe erişimi elde edilmesi ve MySQL root hesabı üzerinden UDF DLL enjeksiyonuyla SYSTEM yetkisine ulaşılması."
 read: "15 dk"
 cover: "https://github.com/user-attachments/assets/85eb7386-986e-48fb-94dc-5110eb8d0267"
----
 
-# Touch
-
-## Özet
 
 Touch makinesi, bir "Nexion DeviceHub" kiosk cihazının web paneli üzerinden başlıyor. Panel sadece şifre istiyor, kaynak kodundaki bir ipucu şifrenin cihaz seri numarası olduğunu söylüyor. API endpoint'i fuzzing ile bulunan seri numarasıyla panele giriş yapılıyor, panelden RDP credential'ları ele geçiriliyor. RDP ile bağlanılan kiosk uygulaması bir "sınırlı mod" (kiosk mode) ile çalışıyor; bu uygulama kapatma/yeniden tarama akışındaki bir hata ile `cmd.exe`'ye erişim sağlanıyor. Buradan user flag okunuyor, bir reverse shell alınıyor, dosya sisteminde bulunan bir kaynak kod dosyasından MySQL credential'ları ele geçiriliyor ve MySQL root hesabı üzerinden bir UDF (User Defined Function) DLL'i enjekte edilerek `NT AUTHORITY\SYSTEM` yetkisiyle root flag okunuyor.
 
