@@ -1,8 +1,4 @@
 ---
-
-<img width="554" height="554" alt="images" src="https://github.com/user-attachments/assets/9a8aed0e-2ef7-4478-ba1a-f0775b28a0a8" />
-
-
 title: "Hack The Box — Touch Writeup"
 date: "2026-11-30"
 tags: ["Windows", "Kiosk Mode Bypass", "RDP", "MySQL UDF", "Privilege Escalation"]
