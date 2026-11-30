@@ -1,4 +1,5 @@
 ---
+
 title: "Hack The Box — Touch Writeup"
 date: "2026-11-30"
 tags: ["Windows", "Kiosk Mode Bypass", "RDP", "MySQL UDF", "Privilege Escalation"]
