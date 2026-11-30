@@ -95,9 +95,9 @@ Bağlantı kurulduğunda karşıma doğrudan bir **kiosk uygulaması** çıktı 
 
 Giriş yaptıktan sonra Dashboard'da işlem loglarının düştüğünü gördüm; uygulama bir pasaport/belge tarama adımına geçiyor (muhtemelen bir donanım tarayıcıyı simüle ediyor).
 
-<img width="1274" height="773" alt="error" src="https://github.com/user-attachments/assets/dc07b4da-d02a-41a6-a57b-363927cd50c4" />
-
 **Bypass mantığı:** Tarama adımı tam olarak başlarken dashboard üzerinden "poweroff" (tarayıcıyı kapat) komutunu tetikledim. Tarayıcı kapalıyken tekrar tarama başlattığımda, uygulama beklenen donanım yanıtını alamadığı için bir **hata ekranına** düşüyor ve bu hata ekranı bana bir link sunuyor. Bu, klasik bir **error-state / race condition** zafiyeti: uygulama, beklenmedik bir donanım hatasını güvenli şekilde ele almıyor ve kısıtlı kiosk modundan çıkan bir pencere açıyor.
+
+<img width="1274" height="773" alt="error" src="https://github.com/user-attachments/assets/dc07b4da-d02a-41a6-a57b-363927cd50c4" />
 
 <img width="961" height="792" alt="poweroff" src="https://github.com/user-attachments/assets/15d8ca9a-a888-4875-b896-81cb18001e30" />
 
