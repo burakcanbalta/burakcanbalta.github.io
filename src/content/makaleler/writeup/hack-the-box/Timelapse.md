@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Timelapse Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Timelapse Writeup"
 date: "2026-12-03"
 tags: ["Active Directory", "LAPS", "Certificate Authentication", "Credential Harvesting", "Password Cracking", "CRTP"]
 excerpt: "Null SMB oturumuyla erişilen bir paylaşımdan sızan parola korumalı bir .pfx yedeğinin kırılması, sertifika tabanlı WinRM kimlik doğrulamasıyla ilk erişim, PowerShell geçmişinde bulunan düz metin bir servis hesabı parolası ve LAPS_Readers grup üyeliği üzerinden Domain Admin'e eşdeğer yerel Administrator parolasının ele geçirilmesi — klasik bir CRTP tarzı Active Directory saldırı zinciri."
