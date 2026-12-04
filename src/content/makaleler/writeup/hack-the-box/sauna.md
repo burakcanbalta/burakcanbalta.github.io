@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Sauna Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Sauna Writeup"
 date: "2026-12-04"
 tags: ["Active Directory", "OSINT", "AS-REP Roasting", "Credential Harvesting", "DCSync", "Pass-the-Hash", "CRTP"]
 excerpt: "Kurumsal web sitesinden sızdırılan çalışan isimlerinin kullanıcı adı kuralına çevrilmesiyle başlayan; Kerberos ön kimlik doğrulaması kapalı bir hesaba karşı AS-REP Roasting, winPEAS ile bulunan önbelleğe alınmış servis hesabı parolası ve son olarak yanlış yapılandırılmış DCSync (GetChangesAll) yetkisiyle Domain Admin hash'inin ele geçirilip Pass-the-Hash ile root'a ulaşılması."
