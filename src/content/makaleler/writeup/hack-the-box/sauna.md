@@ -6,10 +6,6 @@ excerpt: "Kurumsal web sitesinden sızdırılan çalışan isimlerinin kullanıc
 read: "15 dk"
 ---
 
-> Bu writeup, sızma testi raporlama standardına (CRTP formatına) uygun şekilde hazırlanmıştır: Executive Summary, Attack Narrative, Findings & Evidence, Impact ve Remediation bölümlerini içerir. Tüm komutlar ve çıktılar eksiksiz, kopyala-yapıştır yapılabilecek haldedir.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede, `EGOTISTICAL-BANK.LOCAL` Active Directory ortamına karşı **sıfır kimlik bilgisiyle** başlanmış ve **Domain Controller (SAUNA) üzerinde Administrator yetkisi** elde edilerek test tamamlanmıştır.
