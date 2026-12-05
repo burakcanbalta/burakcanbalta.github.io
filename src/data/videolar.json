@@ -1,51 +1,202 @@
 {
-  "seri": [
-    {"id": "z9TFQGDk6zQ", "t": "OSCP Hazırlık | #1 - Active Directory Giriş"},
-    {"id": "NzIypNFp86A", "t": "OSCP Hazırlık | #2 - Kerberos Authentication Temelleri"},
-    {"id": "FGpgpzgS3HU", "t": "OSCP Hazırlık | #3 - NTLM Authentication ve Hash Türleri"},
-    {"id": "KLVQe8GtMzc", "t": "OSCP Hazırlık | #4 - AD Nesneleri"},
-    {"id": "pOaWCm5xUes", "t": "OSCP Hazırlık | #5 - AD İzin Modeli"},
-    {"id": "nXO28_TtOnA", "t": "OSCP Hazırlık | #6 - Group Policy Objects (GPO)"}
-  ],
-  "oscp_makineler": [
-    {"ad": "Active", "kategori": "Windows AD", "tur": "video", "id": "7uX_qEgnAzI"},
-    {"ad": "Cicada", "kategori": "Windows AD", "tur": "video", "id": "SS3OESE4LN8"},
-    {"ad": "Return", "kategori": "Windows AD", "tur": "yazi", "href": "/makale/writeup/hack-the-box/return/"},
-    {"ad": "Busqueda", "kategori": "Linux", "tur": "video", "id": "8fjd_VVnXWQ"},
-    {"ad": "BoardLight", "kategori": "Linux", "tur": "video", "id": "J3rmIfM3peE"},
-    {"ad": "CozyHosting", "kategori": "Linux", "tur": "video", "id": "l7rGC-FU0gA"},
-    {"ad": "Dog", "kategori": "Linux", "tur": "video", "id": "4L5D0H8Ir9g"},
-    {"ad": "Broker", "kategori": "Linux", "tur": "yazi", "href": "/makale/writeup/hack-the-box/broker/"},
-    {"ad": "Keeper", "kategori": "Linux", "tur": "yazi", "href": "/makale/writeup/hack-the-box/keeper/"},
-    {"ad": "Sau", "kategori": "Linux", "tur": "yazi", "href": "/makale/writeup/hack-the-box/sau/"},
-    {"ad": "Expressway", "kategori": "Windows", "tur": "video", "id": "s3hO0I6TtcM"}
-  ],
-  "htb_diger": [
-    {"id": "7kPlLKFodY0", "t": "HackTheBox - Devel"},
-    {"id": "VS0OyNTyAO8", "t": "HackTheBox - Bank"},
-    {"id": "cgiQAgCdRXM", "t": "HackTheBox - Precious"},
-    {"id": "PYGwK4pAY2o", "t": "HackTheBox - Mirai"},
-    {"id": "RT6hAWpqBBU", "t": "HackTheBox - Chemistry"},
-    {"id": "cfmFzVuOKd4", "t": "HackTheBox - GreenHorn"},
-    {"id": "Zp8-pagEPEM", "t": "HackTheBox - Shocker"},
-    {"id": "1KjtZJqdd7U", "t": "HackTheBox - Antique"},
-    {"id": "zR1R6-QWgIk", "t": "HackTheBox - Devvortex"},
-    {"id": "8S3_TGt_cAE", "t": "HackTheBox - Analytics"},
-    {"id": "PDOyVOUzdpM", "t": "HackTheBox - CodePartTwo"},
-    {"id": "p8kQPKldUvc", "t": "HackTheBox - Headless"},
-    {"id": "pAq74CwJWQI", "t": "HackTheBox - Blocky"},
-    {"id": "W-b6e3IfQF4", "t": "HackTheBox - Grandpa"},
-    {"id": "rhVp6A6Ujk4", "t": "HackTheBox - Granny"},
-    {"id": "_D0Dv6Yg2p4", "t": "HackTheBox - UnderPass"},
-    {"id": "1lCtxU2Ig6U", "t": "HackTheBox - Nibbles"},
-    {"id": "iqVDV2EB7gI", "t": "HackTheBox - Lame"}
-  ],
-  "araclar": [
-    {"id": "raY7weRJ1Wg", "t": "Penelope Nedir ve Nasıl Kullanılır"},
-    {"id": "pM3HCdSFobQ", "t": "Pentest'te Pivoting: Ligolo-ng Nasıl Kullanılır?"},
-    {"id": "vm7TdQiS3HM", "t": "Chisel ile Pivoting: İç Ağa Nasıl Geçilir?"},
-    {"id": "y7r1QA1zf34", "t": "Pentester Gözünden Load Balancer (Temel)"},
-    {"id": "AXT-PX_kTvU", "t": "Web Security - IDOR"},
-    {"id": "J9UlCh1s-4c", "t": "Web Security - SQL Injection"}
-  ]
+ "seri": [
+  {
+   "id": "z9TFQGDk6zQ",
+   "t": "OSCP Hazırlık | #1 - Active Directory Giriş"
+  },
+  {
+   "id": "NzIypNFp86A",
+   "t": "OSCP Hazırlık | #2 - Kerberos Authentication Temelleri"
+  },
+  {
+   "id": "FGpgpzgS3HU",
+   "t": "OSCP Hazırlık | #3 - NTLM Authentication ve Hash Türleri"
+  },
+  {
+   "id": "KLVQe8GtMzc",
+   "t": "OSCP Hazırlık | #4 - AD Nesneleri"
+  },
+  {
+   "id": "pOaWCm5xUes",
+   "t": "OSCP Hazırlık | #5 - AD İzin Modeli"
+  },
+  {
+   "id": "nXO28_TtOnA",
+   "t": "OSCP Hazırlık | #6 - Group Policy Objects (GPO)"
+  }
+ ],
+ "oscp_makineler": [
+  {
+   "ad": "Active",
+   "kategori": "Windows AD",
+   "tur": "video",
+   "id": "7uX_qEgnAzI"
+  },
+  {
+   "ad": "Cicada",
+   "kategori": "Windows AD",
+   "tur": "video",
+   "id": "SS3OESE4LN8"
+  },
+  {
+   "ad": "Return",
+   "kategori": "Windows AD",
+   "tur": "yazi",
+   "href": "/makale/writeup/hack-the-box/return/"
+  },
+  {
+   "ad": "Busqueda",
+   "kategori": "Linux",
+   "tur": "video",
+   "id": "8fjd_VVnXWQ"
+  },
+  {
+   "ad": "BoardLight",
+   "kategori": "Linux",
+   "tur": "video",
+   "id": "J3rmIfM3peE"
+  },
+  {
+   "ad": "CozyHosting",
+   "kategori": "Linux",
+   "tur": "video",
+   "id": "l7rGC-FU0gA"
+  },
+  {
+   "ad": "Dog",
+   "kategori": "Linux",
+   "tur": "video",
+   "id": "4L5D0H8Ir9g"
+  },
+  {
+   "ad": "Broker",
+   "kategori": "Linux",
+   "tur": "yazi",
+   "href": "/makale/writeup/hack-the-box/broker/"
+  },
+  {
+   "ad": "Keeper",
+   "kategori": "Linux",
+   "tur": "yazi",
+   "href": "/makale/writeup/hack-the-box/keeper/"
+  },
+  {
+   "ad": "Sau",
+   "kategori": "Linux",
+   "tur": "yazi",
+   "href": "/makale/writeup/hack-the-box/sau/"
+  },
+  {
+   "ad": "Expressway",
+   "kategori": "Windows",
+   "tur": "video",
+   "id": "s3hO0I6TtcM"
+  },
+  {
+   "ad": "EscapeTwo",
+   "kategori": "Windows",
+   "tur": "yazi",
+   "href": "/makale/writeup/hack-the-box/escapetwo/"
+  }
+ ],
+ "htb_diger": [
+  {
+   "id": "7kPlLKFodY0",
+   "t": "HackTheBox - Devel"
+  },
+  {
+   "id": "VS0OyNTyAO8",
+   "t": "HackTheBox - Bank"
+  },
+  {
+   "id": "cgiQAgCdRXM",
+   "t": "HackTheBox - Precious"
+  },
+  {
+   "id": "PYGwK4pAY2o",
+   "t": "HackTheBox - Mirai"
+  },
+  {
+   "id": "RT6hAWpqBBU",
+   "t": "HackTheBox - Chemistry"
+  },
+  {
+   "id": "cfmFzVuOKd4",
+   "t": "HackTheBox - GreenHorn"
+  },
+  {
+   "id": "Zp8-pagEPEM",
+   "t": "HackTheBox - Shocker"
+  },
+  {
+   "id": "1KjtZJqdd7U",
+   "t": "HackTheBox - Antique"
+  },
+  {
+   "id": "zR1R6-QWgIk",
+   "t": "HackTheBox - Devvortex"
+  },
+  {
+   "id": "8S3_TGt_cAE",
+   "t": "HackTheBox - Analytics"
+  },
+  {
+   "id": "PDOyVOUzdpM",
+   "t": "HackTheBox - CodePartTwo"
+  },
+  {
+   "id": "p8kQPKldUvc",
+   "t": "HackTheBox - Headless"
+  },
+  {
+   "id": "pAq74CwJWQI",
+   "t": "HackTheBox - Blocky"
+  },
+  {
+   "id": "W-b6e3IfQF4",
+   "t": "HackTheBox - Grandpa"
+  },
+  {
+   "id": "rhVp6A6Ujk4",
+   "t": "HackTheBox - Granny"
+  },
+  {
+   "id": "_D0Dv6Yg2p4",
+   "t": "HackTheBox - UnderPass"
+  },
+  {
+   "id": "1lCtxU2Ig6U",
+   "t": "HackTheBox - Nibbles"
+  },
+  {
+   "id": "iqVDV2EB7gI",
+   "t": "HackTheBox - Lame"
+  }
+ ],
+ "araclar": [
+  {
+   "id": "raY7weRJ1Wg",
+   "t": "Penelope Nedir ve Nasıl Kullanılır"
+  },
+  {
+   "id": "pM3HCdSFobQ",
+   "t": "Pentest'te Pivoting: Ligolo-ng Nasıl Kullanılır?"
+  },
+  {
+   "id": "vm7TdQiS3HM",
+   "t": "Chisel ile Pivoting: İç Ağa Nasıl Geçilir?"
+  },
+  {
+   "id": "y7r1QA1zf34",
+   "t": "Pentester Gözünden Load Balancer (Temel)"
+  },
+  {
+   "id": "AXT-PX_kTvU",
+   "t": "Web Security - IDOR"
+  },
+  {
+   "id": "J9UlCh1s-4c",
+   "t": "Web Security - SQL Injection"
+  }
+ ]
 }
