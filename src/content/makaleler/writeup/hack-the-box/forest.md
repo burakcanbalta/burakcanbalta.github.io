@@ -6,10 +6,6 @@ excerpt: "Anonim LDAP bind ile yapılan kimlik doğrulamasız kullanıcı numara
 read: "16 dk"
 ---
 
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir; hatalı/yanlış yazılan komutlar ve tekrar denemeler rapora dahil edilmemiş, yalnızca doğru ve başarılı akış belgelenmiştir.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede `htb.local` Active Directory ortamına karşı **sıfır kimlik bilgisiyle** başlanmış ve **Domain Controller üzerinde Administrator yetkisi** elde edilerek test tamamlanmıştır.
