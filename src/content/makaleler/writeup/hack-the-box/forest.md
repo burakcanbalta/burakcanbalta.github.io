@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Forest Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Forest Writeup"
 date: "2026-12-05"
 tags: ["Active Directory", "Anonymous LDAP Bind", "AS-REP Roasting", "ACL Abuse", "DCSync", "Pass-the-Hash", "CRTP"]
 excerpt: "Anonim LDAP bind ile yapılan kimlik doğrulamasız kullanıcı numaralandırmasının ardından Kerberos ön kimlik doğrulaması kapalı bir servis hesabına karşı AS-REP Roasting, BloodHound ile tespit edilen çok adımlı bir ACL/grup üyeliği zincirinin (Account Operators → Exchange Windows Permissions → WriteDacl) istismarı ve DCSync ile Domain Admin hash'inin ele geçirilmesi."
