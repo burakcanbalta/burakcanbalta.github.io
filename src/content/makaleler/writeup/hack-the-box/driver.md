@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Driver Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Driver Writeup"
 date: "2026-12-08"
 tags: ["SCF Credential Capture", "Responder", "NTLMv2 Relay", "PrintNightmare", "CVE-2022-38028", "Local Privilege Escalation", "CRTP"]
 excerpt: "Bir yazıcı firmware güncelleme portalındaki dosya yükleme özelliğinin, zararlı bir .SCF dosyasıyla SMB kimlik doğrulama isteğini Responder'a yönlendirmek için kötüye kullanılması; yakalanan NTLMv2 hash'in kırılmasıyla ilk erişim ve ardından yamalanmamış Print Spooler (PrintNightmare/GooseEgg ailesi) zafiyeti üzerinden yerel yönetici olarak ayrıcalık yükseltme."
