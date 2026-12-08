@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Delegate Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Delegate Writeup"
 date: "2026-12-08"
 tags: ["Active Directory", "Logon Script Credential Leak", "Targeted Kerberoasting", "GenericWrite", "Unconstrained Delegation", "PrinterBug", "krbrelayx", "DCSync", "CRTP"]
 excerpt: "SYSVOL'da bulunan bir giriş betiğinde (logon script) sızdırılan düz metin parolayla başlayan; BloodHound'un ortaya çıkardığı GenericWrite yetkisi üzerinden Targeted Kerberoasting ile ikinci bir kullanıcının ele geçirilmesi, bu kullanıcının 'Delegation Admins' üyeliğiyle bir bilgisayar hesabına Unconstrained Delegation tanımlanması, DNS kaydı sahteciliği ve PrinterBug ile zorlanan kimlik doğrulamanın krbrelayx ile yakalanıp Domain Controller'ın TGT'sinin çalınması ve DCSync ile Domain Admin'e ulaşılması."
