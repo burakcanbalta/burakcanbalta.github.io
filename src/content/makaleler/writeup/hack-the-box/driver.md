@@ -6,10 +6,6 @@ excerpt: "Bir yazıcı firmware güncelleme portalındaki dosya yükleme özelli
 read: "17 dk"
 ---
 
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir; konuşma içinde geçen tutarsız/yanlış bilgiler (ör. hiç çalıştırılmamış bir komuta dayanan "zaten oluşturulmuş kullanıcı" iddiası) rapora dahil edilmemiş, yalnızca doğrulanmış ve gerçekten çalıştırılan adımlar belgelenmiştir.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede `DRIVER` adlı bağımsız (domain'e üye olmayan) bir Windows 10 makinesine karşı başlanmış ve **yerel Administrator yetkisi** elde edilerek test tamamlanmıştır.
