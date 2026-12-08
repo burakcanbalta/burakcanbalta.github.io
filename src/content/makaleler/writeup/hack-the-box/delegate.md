@@ -6,10 +6,6 @@ excerpt: "SYSVOL'da bulunan bir giriş betiğinde (logon script) sızdırılan d
 read: "19 dk"
 ---
 
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir; hatalı/yanlış yazılan komutlar ve tekrarlanan denemeler (örn. ilk `hashcat -m 18200` format hatası, mükerrer `bloodhound-python` çalıştırması) rapora dahil edilmemiş, yalnızca doğru ve başarılı akış belgelenmiştir.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede `delegate.vl` Active Directory ortamına karşı **sıfır kimlik bilgisiyle** başlanmış ve **Domain Controller (DC1) üzerinde Administrator yetkisi** elde edilerek test tamamlanmıştır.
