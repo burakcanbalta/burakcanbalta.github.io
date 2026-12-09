@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Certified Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Certified Writeup"
 date: "2026-12-09"
 tags: ["Active Directory", "ACL Abuse", "WriteOwner", "GenericWrite", "GenericAll", "AD CS ESC9", "Kerberos Clock Skew", "DCSync", "CRTP"]
 excerpt: "Başlangıç kimlik bilgileriyle yapılan BloodHound analizinin ortaya çıkardığı üç adımlı bir ACL zinciri (WriteOwner → GenericWrite → GenericAll) üzerinden istismar edilerek bir sertifika şablonundaki ESC9 (No Security Extension) zafiyetinin tetiklenmesi; Kerberos clock-skew engelinin aşılmasının ardından Administrator kimliğine ait sertifika ile TGT ve NT hash elde edilip DCSync ve Pass-the-Ticket ile Domain Controller'ın tam ele geçirilmesi."
