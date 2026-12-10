@@ -4,6 +4,7 @@ date: "2026-12-10"
 tags: ["Active Directory", "GenericAll", "ForceChangePassword", "FTP Loot", "Password Safe", "Password Reuse", "GenericWrite", "Targeted Kerberoasting", "Kerberos Clock Skew", "DCSync", "CRTP"]
 excerpt: "Düşük yetkili bir kullanıcıdan başlayıp BloodHound ile çıkarılan iki ayrı ACL zincirini (GenericAll → ForceChangePassword → FTP/Password Safe sızıntısı; GenericWrite → Targeted Kerberoasting → DCSync) birbirine ekleyerek Domain Admin olunan tam Active Directory saldırı zinciri."
 read: "16 dk"
+---
 
 ## 1. Executive Summary
 
