@@ -6,10 +6,6 @@ excerpt: "Web sitesindeki tarih kalıplı PDF dosyalarının brute-force ile ke�
 read: "20 dk"
 ---
 
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir. Kerberos clock-skew sorunu nedeniyle tekrarlanan bazı denemeler (ör. `ntpdate -q` ile sorgu sonrası gerçek senkronizasyon gereksinimi) öğretici olduğu için korunmuştur; sadece anlamsız kopya komutlar (örn. aynı DNS kaydını iki kez eklemeye çalışma) kısaca özetlenmiştir. Hiçbir hash veya çıktı kısaltılmamıştır.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede `intelligence.htb` Active Directory ortamına karşı **sıfır kimlik bilgisiyle** başlanmış ve **Domain Controller üzerinde Administrator yetkisi** elde edilerek test tamamlanmıştır.
