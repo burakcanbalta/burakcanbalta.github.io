@@ -6,10 +6,6 @@ excerpt: "Düşük yetkili bir kullanıcıdan başlayıp BloodHound ile çıkar�
 read: "18 dk"
 ---
 
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir. Hiçbir hash, payload veya çıktı kısaltılmamıştır. Sadece yanlış yol denemeleri (örn. hatalı DNS çözümlemesi, yanlış sertifika EKU denemesi) kısaca not düşülmüş, asıl başarılı zincir tüm detaylarıyla korunmuştur.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede `tombwatcher.htb` Active Directory ortamına, gerçek hayattaki AD pentestlerinde olduğu gibi **düşük yetkili bir kullanıcı kimlik bilgisiyle** (`henry`) başlanmış ve **Domain Controller üzerinde Administrator yetkisi** elde edilerek test tamamlanmıştır.
