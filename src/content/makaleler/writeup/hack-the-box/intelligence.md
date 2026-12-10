@@ -1,5 +1,5 @@
 ---
-title: "Hack The Box — Intelligence Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Intelligence Writeup"
 date: "2026-12-10"
 tags: ["OSINT", "PDF Metadata Mining", "Password Spraying", "Coerced Authentication", "gMSA", "Constrained Delegation", "S4U2Proxy", "Kerberos Clock Skew", "CRTP"]
 excerpt: "Web sitesindeki tarih kalıplı PDF dosyalarının brute-force ile keşfedilip metadata/içeriklerinden sızdırılan varsayılan parola ve kullanıcı listesiyle başlayan; bir zamanlanmış PowerShell betiğinin DNS kaydı manipülasyonuyla kimlik doğrulamaya zorlanması, Responder ile yakalanan hash'in kırılması, BloodHound'un ortaya çıkardığı ReadGMSAPassword zinciriyle bir gMSA hesabının ele geçirilmesi ve bu hesabın Constrained Delegation w/ Protocol Transition yetkisi üzerinden S4U2Self/S4U2Proxy ile Administrator'ı impersonate ederek Domain Controller'ın ele geçirilmesi."
