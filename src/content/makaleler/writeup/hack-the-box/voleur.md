@@ -1,13 +1,9 @@
 ---
-title: "Hack The Box — Voleur Writeup (CRTP Formatlı Pentest Raporu)"
+title: "Hack The Box — Voleur Writeup"
 date: "2026-12-11"
 tags: ["Office Document Cracking", "Targeted Kerberoasting", "SPN Injection", "Deleted Object Restore", "DPAPI", "WSL", "NTDS.dit Offline Dump", "Pass-the-Hash", "CRTP"]
 excerpt: "Başlangıç kimlik bilgileriyle erişilen bir SMB paylaşımındaki parola korumalı Excel dosyasının kırılmasıyla sızan servis hesabı parolaları; bir hesaba SPN enjekte edilerek yapılan Targeted Kerberoasting, silinmiş bir AD nesnesinin geri yüklenmesi, arşivlenmiş bir profildeki DPAPI korumalı kimlik bilgisinin çözülmesi, Windows Subsystem for Linux üzerinden bulunan NTDS.dit yedeğinin offline dökümü ve Pass-the-Hash ile Domain Controller'ın tam ele geçirilmesi."
 read: "22 dk"
----
-
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir. Hiçbir hash, payload veya çıktı kısaltılmamıştır; yalnızca gerçek yazım hataları (örn. yanlış kopyalanmış dosya adları) ve anlamsız tekrarlar kısaca not edilmiştir.
-
 ---
 
 ## 1. Executive Summary
