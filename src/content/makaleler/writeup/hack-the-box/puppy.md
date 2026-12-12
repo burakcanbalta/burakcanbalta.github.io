@@ -6,10 +6,6 @@ excerpt: "Yazılabilir bir SMB paylaşımında bulunan bir KeePass veritabanın�
 read: "20 dk"
 ---
 
-> Bu rapor, angajman sırasında toplanan gerçek komut/çıktı loglarından derlenmiştir. Hiçbir hash, payload veya çıktı kısaltılmamıştır. Sadece anlamsız tekrar denemeleri (örn. aynı DPAPI blob'unun iki kez base64'e çevrilmesi, Kerberos ile başarısız olan ilk WinRM denemesi) kısaca not düşülmüş, asıl başarılı zincir tüm detaylarıyla korunmuştur.
-
----
-
 ## 1. Executive Summary
 
 Bu değerlendirmede `puppy.htb` Active Directory ortamına, gerçek hayattaki AD pentestlerinde olduğu gibi **düşük yetkili bir kullanıcı kimlik bilgisiyle** (`levi.james`) başlanmış ve **Domain Admin yetkisiyle Domain Controller üzerinde tam kontrol** sağlanarak test tamamlanmıştır.
